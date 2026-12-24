@@ -15,6 +15,7 @@ This gem provides a set of ready-to-use [Phlex](https://github.com/phlex-ruby/ph
   - [Button](#button)
   - [Card](#card)
   - [Columns](#columns)
+  - [Container](#container)
   - [Dropdown](#dropdown)
   - [File Upload](#file-upload)
   - [Form Field](#form-field)
@@ -163,6 +164,24 @@ end
 ```
 
 The `gap:` option accepts either an integer (0–8) or a hash keyed by breakpoint for responsive gap sizes.
+
+### Container
+
+Renders a responsive, horizontally centered [Bulma container](https://bulma.io/documentation/layout/container/) `div`. With no sizing options, it uses Bulma's default responsive container widths.
+
+```ruby
+render BulmaPhlex::Container.new(max_width: :desktop, id: "main-content", class: "custom-class") do
+  p { "Page content" }
+end
+```
+
+Choose one of three mutually exclusive sizing strategies:
+
+- `constrain_from:` — `:desktop` (the default behavior), `:widescreen`, or `:fullhd`. Leaves the width unconstrained below that breakpoint.
+- `max_width:` — `:tablet`, `:desktop`, or `:widescreen`. Caps the responsive container width at the selected breakpoint's width.
+- `fluid: true` — Removes the maximum width and adds horizontal padding.
+
+Breakpoint values accept symbols or strings. Combining sizing strategies raises `ArgumentError`; `fluid:` must be `true` or `false`. Additional HTML attributes are forwarded to the container, and custom classes are merged with the generated classes.
 
 ### Dropdown
 
