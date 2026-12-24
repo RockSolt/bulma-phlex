@@ -3,6 +3,7 @@
 /.yardoc
 /_yardoc/
 /coverage/
+/gemfiles/*.gemfile.lock
 /doc/
 /pkg/
 /spec/reports/
