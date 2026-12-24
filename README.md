@@ -66,8 +66,11 @@ gem install bulma-phlex
 This gem requires:
 
 - Ruby 3.3 or higher
-- Phlex 2.4.1 or higher
+- Phlex 2.4.3 or higher
 - Bulma CSS (which you'll need to include in your application)
+
+> [!Note]
+> To use Phlex 3.0 you must be on release `0.19.0` or higher.
 
 ### Required Setup
 
@@ -562,7 +565,16 @@ Finally, the optional Rails extensions for the Card and Table components have be
 
 ## Development
 
-After checking out the repo, run `bundle install` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+After checking out the repo, run `bundle install` to install dependencies. Then, run `bundle exec rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+
+Use Appraisal to run the tests against both supported Phlex release lines (2.4 and 3.0):
+
+```bash
+bundle exec appraisal install
+bundle exec appraisal rake test
+```
+
+To test a single release line, run `bundle exec appraisal phlex-2.4 rake test` or `bundle exec appraisal phlex-3.0 rake test`. CI tests both release lines on every Ruby version in the testing matrix.
 
 To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
 

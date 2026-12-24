@@ -20,8 +20,7 @@ Gem::Specification.new do |spec|
 
   spec.files = Dir["lib/**/*", "LICENSE.txt", "Rakefile", "README.md"]
 
-  # temporarily restrict Phlex below 3.0
-  spec.add_dependency "phlex", ">= 2.4.1", "<= 2.99"
+  spec.add_dependency "phlex", ">= 2.4.3"
 
   spec.add_development_dependency "actionpack"
   spec.add_development_dependency "minitest-difftastic"

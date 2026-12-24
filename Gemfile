@@ -5,6 +5,7 @@ source "https://gem.coop"
 # Specify your gem's dependencies in bulma_phlex.gemspec
 gemspec
 
+gem "appraisal", "~> 2.5"
 gem "irb"
 gem "rake", "~> 13.0"
 

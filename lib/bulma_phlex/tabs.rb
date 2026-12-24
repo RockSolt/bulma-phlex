@@ -101,13 +101,14 @@ module BulmaPhlex
     # - `icon:` — Optional icon class string (e.g. `"fa-solid fa-gear"`) displayed alongside the title
     # - `active:` — If `true`, this tab is shown as selected on initial render (default: `false`)
     #
-    # Expects a block that renders the content for this tab's panel.
-    def tab(id:, title:, icon: nil, active: false, &)
+    # An optional block renders the content for this tab's panel; otherwise, the panel is empty.
+    def tab(id:, title:, icon: nil, active: false, &block)
       @tabs << TabComponents::Tab.new(id:, title:, icon:, active:,
                                       data_attributes_proc: @data_attributes_builder.method(:for_tab))
-      @contents << TabComponents::Content.new(id:, active:,
-                                              data_attributes_proc: @data_attributes_builder.method(:for_content),
-                                              &)
+      content = TabComponents::Content.new(id:, active:,
+                                           data_attributes_proc: @data_attributes_builder.method(:for_content))
+      content.with_content(&block) if block
+      @contents << content
     end
 
     # Sets optional content to render to the right of the tab bar (e.g. a button or action link).

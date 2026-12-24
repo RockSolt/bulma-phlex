@@ -10,13 +10,18 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    name: Ruby ${{ matrix.ruby }}
+    name: Ruby ${{ matrix.ruby }} / Phlex ${{ matrix.phlex }}
+    env:
+      BUNDLE_GEMFILE: gemfiles/phlex_${{ matrix.phlex }}.gemfile
     strategy:
       matrix:
         ruby:
           - "3.3"
           - "3.4"
           - "4.0"
+        phlex:
+          - "2.4"
+          - "3.0"
 
     steps:
       - uses: actions/checkout@v6
