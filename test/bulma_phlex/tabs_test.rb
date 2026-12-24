@@ -36,6 +36,20 @@ module BulmaPhlex
       assert_html_equal expected_structure, result
     end
 
+    def test_renders_tabs_without_content
+      component = BulmaPhlex::Tabs.new
+
+      result = component.call do |tabs|
+        tabs.tab(id: "empty", title: "Empty", active: true)
+        tabs.tab(id: "hidden", title: "Hidden")
+      end
+
+      assert_html_includes result, "<a><span>Empty</span></a>"
+      assert_html_includes result, "<a><span>Hidden</span></a>"
+      assert_html_includes result, '<div id="empty" class="" data-bulma-phlex--tabs-target="content"></div>'
+      assert_html_includes result, '<div id="hidden" class="is-hidden" data-bulma-phlex--tabs-target="content"></div>'
+    end
+
     def test_renders_tabs_with_flex_right
       component = BulmaPhlex::Tabs.new
 
