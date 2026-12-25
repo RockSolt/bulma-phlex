@@ -66,11 +66,11 @@ gem install bulma-phlex
 This gem requires:
 
 - Ruby 3.3 or higher
-- Phlex 2.4.3 or higher
+- Phlex 2.4.4 or higher
 - Bulma CSS (which you'll need to include in your application)
 
 > [!Note]
-> To use Phlex 3.0 you must be on release `0.19.0` or higher.
+> To use Phlex 3.x you must be on release `0.19.0` or higher.
 
 ### Required Setup
 
