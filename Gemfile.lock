@@ -2,7 +2,7 @@ PATH
   remote: .
   specs:
     bulma-phlex (0.18.0)
-      phlex (>= 2.4.3)
+      phlex (>= 2.4.4)
 
 GEM
   remote: https://gem.coop/
