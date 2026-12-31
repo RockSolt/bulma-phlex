@@ -46,6 +46,18 @@ module BulmaPhlex
         HTML
       end
 
+      def test_loads_rows_before_checking_for_an_empty_state
+        rows = []
+        rows.define_singleton_method(:load) { ["Ada"] }
+
+        result = Table.new(rows).call do |table|
+          table.column("Name", &:itself)
+          table.when_empty("No users")
+        end
+
+        assert_html_includes result, "<td>Ada</td>"
+      end
+
       def test_enumerating_rows_once_preserves_the_first_record
         names = %w[Ada Grace]
         rows = Enumerator.new { |yielder| yielder << names.shift until names.empty? }

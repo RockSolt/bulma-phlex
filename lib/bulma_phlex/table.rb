@@ -84,8 +84,7 @@ module BulmaPhlex
 
       rows = @rows
       if @empty_state
-        # Check a one-shot enumerable without consuming its first row separately.
-        rows = rows.to_enum.to_a unless rows.respond_to?(:empty?)
+        rows = rows_for_empty_check(rows)
         return render(@empty_state) if rows.empty?
       end
 
@@ -168,6 +167,14 @@ module BulmaPhlex
     end
 
     private
+
+    def rows_for_empty_check(rows)
+      # Check a one-shot enumerable without consuming its first row separately.
+      return rows.to_enum.to_a unless rows.respond_to?(:empty?)
+
+      # Load relations first so empty? and each can reuse the same records.
+      rows.respond_to?(:load) ? rows.load : rows
+    end
 
     def table_header(column)
       sort = column[:sort]
