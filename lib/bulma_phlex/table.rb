@@ -82,17 +82,20 @@ module BulmaPhlex
     def view_template(&)
       vanish(&)
 
+      rows = @rows
+      if @empty_state
+        # Check a one-shot enumerable without consuming its first row separately.
+        rows = rows.to_enum.to_a unless rows.respond_to?(:empty?)
+        return render(@empty_state) if rows.empty?
+      end
+
       table(**mix({ class: @table_classes }, @html_attributes)) do
         thead do
           @columns.each { |column| table_header(column) }
         end
 
         tbody do
-          @rows.each do |row|
-            tr(**table_row_html_attributes(row)) do
-              @columns.each { |column| table_data_cell(column, row) }
-            end
-          end
+          rows.each { |row| table_row(row) }
         end
 
         pagination
@@ -155,6 +158,15 @@ module BulmaPhlex
       @path_builder = path_builder
     end
 
+    # Replaces the table and its pagination when there are no rows.
+    # Pass a message for a Notification or a block to render custom content.
+    #
+    #     table.when_empty("No users found")
+    #     table.when_empty { p { "Try another search" } }
+    def when_empty(message = nil, &block)
+      @empty_state = block || -> { Notification { message } }
+    end
+
     private
 
     def table_header(column)
@@ -183,6 +195,12 @@ module BulmaPhlex
         "has-text-right"
       elsif classes.include?("has-text-centered")
         "has-text-centered"
+      end
+    end
+
+    def table_row(row)
+      tr(**table_row_html_attributes(row)) do
+        @columns.each { |column| table_data_cell(column, row) }
       end
     end
 
