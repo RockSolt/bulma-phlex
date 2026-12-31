@@ -495,6 +495,33 @@ To add pagination to the table, call `paginate` with a block that returns a path
 table.paginate { |page| products_path(page: page) }
 ```
 
+#### Empty states
+
+Call `when_empty` inside the table builder to render a message in a `BulmaPhlex::Notification` when the collection has no rows:
+
+```ruby
+render BulmaPhlex::Table.new(@users) do |table|
+  table.column("Name", &:full_name)
+  table.column("Email", &:email)
+
+  table.when_empty("No users found")
+end
+```
+
+For custom content, pass a block instead of a message:
+
+```ruby
+render BulmaPhlex::Table.new(@users) do |table|
+  table.column("Name", &:full_name)
+
+  table.when_empty do
+    p { "No users match your search. Try another search." }
+  end
+end
+```
+
+The empty state replaces the entire table, including its headers and pagination. Custom block content is rendered without a Notification wrapper, and the block takes precedence if both a message and a block are supplied. When rows are present, the table renders normally. Without `when_empty`, an empty table renders normally as well.
+
 #### Custom row attributes
 
 Pass HTML attributes to the `tr` elements via the `row` method, using either keyword arguments or a block

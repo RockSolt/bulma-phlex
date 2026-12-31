@@ -9,6 +9,11 @@ module BulmaPhlex
   # (bordered, striped, hoverable) and **layout** options (narrow, fullwidth). An optional
   # **pagination** control can be added to the table footer via the `paginate` method.
   #
+  # An optional **empty state** can be configured with `when_empty`. When there are no rows, it
+  # replaces the entire table, including headers and pagination, with a Notification containing
+  # the supplied message or custom content from a block. Without `when_empty`, an empty table
+  # renders normally.
+  #
   # The `tr` elements can be customized with the `row` method, which accepts static HTML attributes
   # and/or a block that generates dynamic attributes based on the row data.
   #
@@ -34,6 +39,8 @@ module BulmaPhlex
   #       table.column "Actions" do |user|
   #         link_to "Edit", edit_user_path(user), class: "button is-small"
   #       end
+
+  #       table.when_empty("No users found")
   #     end
   class Table < BulmaPhlex::Base # rubocop:disable Metrics/ClassLength
     # Returns an array of CSS classes for the table based on the provided options.
@@ -157,10 +164,17 @@ module BulmaPhlex
       @path_builder = path_builder
     end
 
-    # Replaces the table and its pagination when there are no rows.
-    # Pass a message for a Notification or a block to render custom content.
+    # Configures content to render instead of the entire table (including headers and pagination)
+    # when the collection has no rows. Has no effect when rows are present. Without this method,
+    # an empty table renders normally.
+    #
+    # - `message` — The message to display in a BulmaPhlex::Notification
+    #
+    # Alternatively, pass a block to render custom Phlex content without a Notification wrapper.
     #
     #     table.when_empty("No users found")
+    #
+    #     # Or render custom content:
     #     table.when_empty { p { "Try another search" } }
     def when_empty(message = nil, &block)
       @empty_state = block || -> { Notification { message } }
